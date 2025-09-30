@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cafe.adriel.voyager.core.model.rememberScreenModel
 import cafe.adriel.voyager.core.screen.Screen
-import com.jetbrains.kmpapp.CameraView
+import com.jetbrains.kmpapp.CameraScreen
 import dev.icerock.moko.permissions.PermissionsController
 import dev.icerock.moko.permissions.compose.BindEffect
 import dev.icerock.moko.permissions.compose.PermissionsControllerFactory
@@ -66,7 +66,7 @@ class CameraPermissionScreen : Screen {
             if (checked) {
                 AnimatedContent(hasPermissionAlready) { hasPermission ->
                     if (hasPermission) {
-                        CameraView()
+                        CameraScreen()
                     } else {
                         CameraPermission(
                             state = state,
@@ -116,7 +116,7 @@ fun CameraPermission(
     }
 
     when {
-        state.uiPermissionState == UiPermissionState.GRANTED -> CameraView()
+        state.uiPermissionState == UiPermissionState.GRANTED -> CameraScreen()
         state.isAlwaysDeniedDialogVisible -> AlwaysDeniedDialog(
             onOpenSettings = openSettings,
             onDismiss = onDismiss
