@@ -25,6 +25,8 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
+        // 添加JitPack仓库支持GitHub依赖
+        maven { url = uri("https://jitpack.io") }
     }
 }
 

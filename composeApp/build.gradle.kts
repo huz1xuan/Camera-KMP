@@ -39,6 +39,10 @@ kotlin {
             implementation(libs.androidx.camera.lifecycle)
             // CameraX View class
             implementation(libs.androidx.camera.view)
+            // CameraX Video recording
+            implementation(libs.androidx.camera.video)
+            // CameraX Extensions
+            implementation(libs.androidx.camera.extensions)
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
@@ -70,6 +74,17 @@ android {
     sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
     sourceSets["main"].res.srcDirs("src/androidMain/res")
     sourceSets["main"].resources.srcDirs("src/commonMain/resources")
+    
+    // TODO: 启用CMake构建 - 使用OpenCV完整版
+    // 暂时禁用等待CMake配置完成
+    /*
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"  // 使用更常见的版本
+        }
+    }
+    */
 
     defaultConfig {
         applicationId = "com.jetbrains.kmpapp"
@@ -77,7 +92,24 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
+        
+        // TODO: 启用CMake配置 - 使用OpenCV完整版
+        // 暂时禁用等待CMake配置完成
+        /*
+        externalNativeBuild {
+            cmake {
+                cppFlags += listOf("-std=c++17", "-fexceptions", "-frtti", "-fPIC")
+                arguments += listOf(
+                    "-DANDROID_STL=c++_static",
+                    "-DANDROID_PLATFORM=android-21", 
+                    "-DCMAKE_BUILD_TYPE=Release"
+                )
+                version = "3.22.1"  // 使用更常见的版本
+            }
+        }
+        */
     }
+    
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
@@ -91,6 +123,12 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+    buildFeatures {
+        compose = true
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.5.4"
     }
     dependencies {
         debugImplementation(libs.androidx.compose.ui.tooling)
